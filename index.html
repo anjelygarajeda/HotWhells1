@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ramo Hot Wheels</title>
+<style>
+:root{
+  --bg:url('assets/background.png');
+  --blue:#58b4ff; --glow:0 0 18px rgba(136,196,255,.6);
+
+  --stem:#2fdc70;      /* color tallos */
+  --leaf:#38c07a;      /* hojas */
+  --ribbon:#56a6ff;    /* moño */
+  --ribbon-d:#3b86f0;  /* moño (sombra) */
+  --heart:#66b3ff;     /* corazones */
+}
+
+/* ===== base ===== */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans",sans-serif;
+  color:#fff; background:#02071f center/cover fixed var(--bg); overflow:hidden;
+}
+.scene{min-height:100dvh; display:grid; place-items:center; padding:18px; position:relative}
+
+/* encabezado fijo */
+.header{
+  position:absolute; top:14px; left:50%; transform:translateX(-50%);
+  width:100%; text-align:center; pointer-events:none; z-index:20;
+}
+h1{margin:0; font-weight:900; font-size:clamp(26px,6.4vw,56px); color:var(--blue); text-shadow:var(--glow)}
+h2{margin:6px 0 0; font-weight:800; font-size:clamp(16px,3.6vw,26px); color:#cfe8ff; text-shadow:var(--glow)}
+
+/* ===== ramo ===== */
+.bouquet{
+  position:relative; width:min(92vw,760px); height:min(128vw,820px);
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.6)); overflow:visible; margin-top:64px;
+}
+
+/* papel (al fondo) */
+.wrap{
+  position:absolute; left:50%; bottom:6%; transform:translateX(-50%);
+  width:78%; height:70%;
+  clip-path:polygon(8% 10%, 92% 10%, 56% 100%, 44% 100%);
+  background:
+    radial-gradient(170% 140% at 50% 6%, rgba(214,235,255,.96) 0%,
+                    rgba(170,210,255,.85) 42%, rgba(120,170,255,.70) 70%,
+                    rgba(75,125,220,.58) 100%);
+  border:2px solid rgba(220,240,255,.55);
+  border-bottom:none; border-radius:26px 26px 0 0;
+  box-shadow: inset 0 24px 36px rgba(255,255,255,.46),
+              inset 0 -20px 30px rgba(0,0,0,.18),
+              0 28px 48px rgba(0,0,0,.45);
+  z-index:1;
+}
+
+/* SVG capas */
+.stems-svg{
+  position:absolute; left:50%; bottom:6%; transform:translateX(-50%);
+  width:78%; height:70%; overflow:visible; pointer-events:none;
+}
+.stems-svg.back  { z-index:2 }  /* tallos delante del papel */
+.stems-svg.front { z-index:6 }  /* moño + flores base por delante de carritos */
+
+.stem{
+  fill:none; stroke:var(--stem); stroke-width:18; stroke-linecap:round;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));
+}
+
+/* carritos (fijos) */
+.card{
+  position:absolute; width:24%; aspect-ratio:3/4; object-fit:contain;
+  filter: drop-shadow(0 22px 36px rgba(0,0,0,.70)) brightness(1.05) contrast(1.08);
+  z-index:4; animation:none !important;
+}
+@media (max-width:520px){ .card{ width:30% } }
+
+/* tu layout (ajústalo si deseas) */
+.n1{ left:20%; top:12% }
+.n2{ left:40%; top:10% }
+.n9{ left:60%; top:12% }
+.n4{ left:22%; top:28% }
+.n5{ left:40%; top:26% }
+.n6{ left:58%; top:28% }
+.n7{ left:31%; top:44% }
+.n3{ left:48%; top:44% }
+
+/* ===== lluvia de corazones ===== */
+.hearts{ position:fixed; inset:0; pointer-events:none; z-index:30 }
+.heart{
+  position:absolute; top:-40px; left:0;
+  font-size:20px; line-height:1; color:var(--heart);
+  text-shadow:0 6px 12px rgba(0,0,0,.45);
+  will-change:transform, opacity;
+  animation:fallStraight var(--dur,8s) linear forwards;
+  opacity:.95;
+}
+@keyframes fallStraight{
+  0%{ transform:translate3d(var(--x,0px), -40px, 0) scale(var(--s,1)); opacity:.95 }
+  100%{ transform:translate3d(var(--x,0px), 110vh, 0) scale(var(--s,1)); opacity:.9 }
+}
+</style>
+</head>
+<body>
+  <div class="scene">
+    <div class="header">
+      <h1>Feliz 30 de septiembre 💙</h1>
+      <h2>Love you mi amor</h2>
+    </div>
+
+    <div class="bouquet">
+      <!-- papel -->
+      <div class="wrap"></div>
+
+      <!-- tallos (se dibujan hacia las tarjetas) -->
+      <svg id="stemsBack" class="stems-svg back" viewBox="0 0 1000 900" preserveAspectRatio="none"></svg>
+
+      <!-- carritos -->
+      <img class="card n1" src="assets/hot1.png"  alt="">
+      <img class="card n2" src="assets/hot2.png"  alt="">
+      <img class="card n9" src="assets/hot9.png"  alt="">
+      <img class="card n4" src="assets/hot4.png"  alt="">
+      <img class="card n5" src="assets/hot5.png"  alt="">
+      <img class="card n6" src="assets/hot6.png"  alt="">
+      <img class="card n7" src="assets/hot7.png"  alt="">
+      <img class="card n3" src="assets/hot3.png"  alt="">
+
+      <!-- capa frontal: moño + flores base -->
+      <svg id="stemsFront" class="stems-svg front" viewBox="0 0 1000 900" preserveAspectRatio="none"></svg>
+    </div>
+
+    <!-- lluvia de corazones -->
+    <div class="hearts" id="hearts"></div>
+  </div>
+
+<script>
+/* ===== Tallos + moño bonito + florecitas de base ===== */
+(function(){
+  const svgBack  = document.getElementById('stemsBack');
+  const svgFront = document.getElementById('stemsFront');
+  const cards = () => Array.from(document.querySelectorAll('.card'));
+
+  const VB_W=1000, VB_H=900;
+  const START_X=500, START_Y=820;
+  const CURVE_LIFT = 180;
+
+  function clear(svg){ while(svg.lastChild) svg.removeChild(svg.lastChild); }
+  const qx=(t,x0,cx,x1)=> (1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1;
+  const qy=(t,y0,cy,y1)=> (1-t)*(1-t)*y0 + 2*(1-t)*t*cy + t*t*y1;
+
+  function draw(){
+    clear(svgBack); clear(svgFront);
+
+    const r = svgBack.getBoundingClientRect();
+    const sx = VB_W / r.width, sy = VB_H / r.height;
+
+    // ===== T A L L O S (delante del papel, detrás de carritos)
+    cards().forEach(card=>{
+      const rc=card.getBoundingClientRect();
+      const endX=(rc.left+rc.width/2-r.left)*sx;
+      const endY=(rc.top +rc.height  -r.top )*sy;
+      const cx=(START_X+endX)/2, cy=(START_Y+endY)/2-CURVE_LIFT;
+
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',`M ${START_X} ${START_Y} Q ${cx} ${cy}, ${endX} ${endY}`);
+      p.setAttribute('class','stem');
+      svgBack.appendChild(p);
+    });
+
+    // ===== Moño (SVG, más estilizado)
+    const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+    const grad = document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
+    grad.setAttribute('id','rb'); grad.setAttribute('x1','0'); grad.setAttribute('y1','0'); grad.setAttribute('x2','0'); grad.setAttribute('y2','1');
+    const css=getComputedStyle(document.documentElement);
+    const st1=document.createElementNS('http://www.w3.org/2000/svg','stop'); st1.setAttribute('offset','0%'); st1.setAttribute('stop-color',css.getPropertyValue('--ribbon').trim()||'#56a6ff');
+    const st2=document.createElementNS('http://www.w3.org/2000/svg','stop'); st2.setAttribute('offset','100%'); st2.setAttribute('stop-color',css.getPropertyValue('--ribbon-d').trim()||'#3b86f0');
+    grad.appendChild(st1); grad.appendChild(st2); defs.appendChild(grad);
+    svgFront.appendChild(defs);
+
+    const bow = document.createElementNS('http://www.w3.org/2000/svg','g');
+    bow.setAttribute('transform',`translate(${START_X}, ${START_Y+10})`);
+    bow.setAttribute('filter','drop-shadow(0 4px 10px rgba(0,0,0,.45))');
+
+    // banda
+    const band = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    band.setAttribute('x',-120); band.setAttribute('y',-12);
+    band.setAttribute('width',240); band.setAttribute('height',24);
+    band.setAttribute('rx',12); band.setAttribute('fill','url(#rb)');
+
+    // loops del moño (curvitas suaves)
+    const loopL = document.createElementNS('http://www.w3.org/2000/svg','path');
+    loopL.setAttribute('d','M -18 -6 C -70 -32, -90 -6, -54 10 C -26 22, -8 6, -8 0 Z');
+    loopL.setAttribute('fill','url(#rb)');
+    const loopR = document.createElementNS('http://www.w3.org/2000/svg','path');
+    loopR.setAttribute('d','M  18 -6 C  70 -32,  90 -6,  54 10 C  26 22,   8 6,   8 0 Z');
+    loopR.setAttribute('fill','url(#rb)');
+
+    // centro brillante
+    const knot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    knot.setAttribute('cx',0); knot.setAttribute('cy',-2); knot.setAttribute('r',12); knot.setAttribute('fill','url(#rb)');
+
+    // colitas
+    const tailL = document.createElementNS('http://www.w3.org/2000/svg','path');
+    tailL.setAttribute('d','M -8 6 C -24 26, -34 44, -40 68'); tailL.setAttribute('stroke','url(#rb)');
+    tailL.setAttribute('fill','none'); tailL.setAttribute('stroke-width','10'); tailL.setAttribute('stroke-linecap','round');
+
+    const tailR = document.createElementNS('http://www.w3.org/2000/svg','path');
+    tailR.setAttribute('d','M  8 6 C  24 26,  34 44,  40 68'); tailR.setAttribute('stroke','url(#rb)');
+    tailR.setAttribute('fill','none'); tailR.setAttribute('stroke-width','10'); tailR.setAttribute('stroke-linecap','round');
+
+    bow.appendChild(band); bow.appendChild(loopL); bow.appendChild(loopR);
+    bow.appendChild(knot); bow.appendChild(tailL); bow.appendChild(tailR);
+    svgFront.appendChild(bow);
+
+    // ===== Florecitas en la base (3 grupitos)
+    function flowerGroup(x,y,scale=1){
+      const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
+      g.setAttribute('filter','drop-shadow(0 3px 6px rgba(0,0,0,.35))');
+
+      const pet='#7ec6ff', center='#ffd34d', leaf=css.getPropertyValue('--leaf').trim()||'#38c07a';
+
+      // hojas
+      [['-22','8','18','8','-18','8'],['22','8','18','8','18','8']].forEach(([cx,cy,rx,ry])=>{
+        const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+        e.setAttribute('cx',cx); e.setAttribute('cy',cy); e.setAttribute('rx',rx); e.setAttribute('ry',ry); e.setAttribute('fill',leaf); g.appendChild(e);
+      });
+
+      // flor central
+      [[0,-12],[12,0],[-12,0],[0,12]].forEach(([dx,dy])=>{
+        const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx',dx); c.setAttribute('cy',dy); c.setAttribute('r','9'); c.setAttribute('fill',pet); g.appendChild(c);
+      });
+      const ce=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      ce.setAttribute('r','6'); ce.setAttribute('fill',center); g.appendChild(ce);
+
+      svgFront.appendChild(g);
+    }
+    flowerGroup(START_X-120, START_Y-18, 0.9);
+    flowerGroup(START_X,       START_Y-6,  1.0);
+    flowerGroup(START_X+120, START_Y-18, 0.9);
+  }
+
+  const ready=fn=>document.readyState!=='loading'?fn():document.addEventListener('DOMContentLoaded',fn);
+  ready(draw); window.addEventListener('load',draw);
+  let t; window.addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(draw,100); });
+})();
+
+/* ===== Lluvia de corazones (simple y visible) ===== */
+(function(){
+  const container = document.getElementById('hearts');
+
+  function spawn(){
+    const i=document.createElement('i');
+    i.className='heart';
+    i.textContent='💙';
+    // posición y variedad
+    const left = Math.random()*100;          // vw
+    const dur  = 7 + Math.random()*6;        // 7–13s
+    const xshift = (Math.random()*60 - 30);  // leve deriva lateral
+    const scale  = 0.8 + Math.random()*0.8;  // 0.8–1.6
+
+    i.style.left = left + 'vw';
+    i.style.setProperty('--dur', dur+'s');
+    i.style.setProperty('--x', xshift+'px');
+    i.style.setProperty('--s', scale);
+
+    container.appendChild(i);
+    // limpiar cuando termina
+    setTimeout(()=> i.remove(), dur*1000 + 1500);
+  }
+
+  // generamos de forma continua
+  setInterval(spawn, 280); // más pequeño => más corazones
+})();
+</script>
+</body>
+</html>
